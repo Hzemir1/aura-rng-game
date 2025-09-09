@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura RNG Oyunu</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div id="gameContainer">
+        <h1>Aura RNG Oyunu</h1>
+
+        <div id="consoleArea">
+            <input type="text" id="consoleInput" placeholder="Şifre gir">
+            <button id="consoleBtn" class="mobile-btn">Konsolu Aç</button>
+            <div id="consoleOutput" class="hidden"></div>
+        </div>
+
+        <div id="stats">
+            <div id="luck">Luck: 1x</div>
+            <div id="coins">Coins: 0</div>
+            <div id="totalRolls">Total Rolls: 0</div>
+            <div id="streak">Streak: 0</div>
+            <div id="potion">Aktif Potion: Yok</div>
+            <select id="biomeSelect">
+                <option value="classic">Classic Biome</option>
+                <option value="snowy">Snowy Biome</option>
+                <option value="windy">Windy Biome</option>
+                <option value="starfall">Starfall Biome</option>
+                <option value="null">Null Biome</option>
+                <option value="glitched">Glitched Biome</option>
+                <option value="corruption">Corruption Biome</option>
+                <option value="dreamspace">Dreamspace Biome</option>
+            </select>
+            <select id="afkSelect">
+                <option value="off">AFK: Kapalı</option>
+                <option value="2000">AFK: 2 Saniyede Bir Roll</option>
+                <option value="5000">AFK: 5 Saniyede Bir Roll</option>
+            </select>
+            <button id="dailyBtn" class="mobile-btn">Daily Reward Al (100-300 Coin)</button>
+        </div>
+
+        <div id="rollArea">
+            <h3>Son Roll Sonucu:</h3>
+            <div id="lastAura"></div>
+            <div id="spinner" class="hidden">Rolling...</div>
+            <button id="rollBtn" class="mobile-btn">ROLL YAP! (Yaklaşık Şans: 1/2)</button>
+        </div>
+
+        <div id="tabs">
+            <button class="tab-btn" onclick="showTab('crafting')">Crafting</button>
+            <button class="tab-btn" onclick="showTab('shop')">Shop</button>
+            <button class="tab-btn" onclick="showTab('inventory')">Inventory</button>
+        </div>
+
+        <div id="crafting" class="tab-content">
+            <h2>Kapsamlı Crafting Sistemi</h2>
+            <div class="recipe">
+                <h3>Basic Craft</h3>
+                <p>3 Common Aura → 1 Epic Aura (Atomic)</p>
+                <p id="basicCount">Mevcut Common: 0/3</p>
+                <button id="craftBasic" class="mobile-btn">Basic Craft Yap</button>
+            </div>
+            <div class="recipe">
+                <h3>Advanced Craft</h3>
+                <p>5 Epic Aura → 1 Legendary Aura (Forbidden)</p>
+                <p id="advancedCount">Mevcut Epic: 0/5</p>
+                <button id="craftAdvanced" class="mobile-btn">Advanced Craft Yap</button>
+            </div>
+            <div class="recipe">
+                <h3>Master Craft</h3>
+                <p>10 Legendary Aura → 1 Transcendent Aura (Eclipse)</p>
+                <p id="masterCount">Mevcut Legendary: 0/10</p>
+                <button id="craftMaster" class="mobile-btn">Master Craft Yap</button>
+            </div>
+            <div class="recipe">
+                <h3>Ultimate Craft</h3>
+                <p>3 Mythical Aura → 1 Transcendent Aura (A.T.L.A.S.)</p>
+                <p id="ultimateCount">Mevcut Mythical: 0/3</p>
+                <button id="craftUltimate" class="mobile-btn">Ultimate Craft Yap</button>
+            </div>
+            <div class="recipe">
+                <h3>Transcendent Craft</h3>
+                <p>5 Divine Aura → 1 Transcendent Aura (Eden)</p>
+                <p id="transcendentCount">Mevcut Divine: 0/5</p>
+                <button id="craftTranscendent" class="mobile-btn">Transcendent Craft Yap</button>
+            </div>
+        </div>
+
+        <div id="shop" class="tab-content hidden">
+            <h2>Shop - Potion ve Item'lar</h2>
+            <button id="buyLuck" class="shop-item mobile-btn">Luck Potion (5 Dakika 2x Luck - 100 Coin)</button>
+            <button id="buyCoin" class="shop-item mobile-btn">Coin Booster (3 Dakika 2x Coin - 200 Coin)</button>
+            <button id="buyStreak" class="shop-item mobile-btn">Streak Potion (4 Dakika +2 Streak/Roll - 150 Coin)</button>
+            <button id="buyMulti" class="shop-item mobile-btn">Multi-Roll Ticket (Anında 10 Roll - 500 Coin)</button>
+            <button id="buyBooster" class="shop-item mobile-btn">Global Booster (1 Saat 1.5x Tüm Luck - 1000 Coin)</button>
+        </div>
+
+        <div id="inventory" class="tab-content hidden">
+            <h2>Inventory - Aura'lar (Kullanılabilir ve Satılabilir!)</h2>
+            <p>Aura'ya tıkla veya butonları kullan. Common'larda effect yok, diğerlerinde özel efektler!</p>
+            <button id="clearEffect" class="mobile-btn hidden">Efekti Kaldır</button>
+            <div id="inventoryContent"></div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[onclick="showTab('${tabId}')"]`).classList.add('active');
+        }
+        showTab('crafting');
+    </script>
+</body>
+</html>
